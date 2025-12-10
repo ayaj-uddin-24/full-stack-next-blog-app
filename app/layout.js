@@ -17,7 +17,32 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${outfit.className} antialiased`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                const originalError = console.error;
+                console.error = function(...args) {
+                  if (
+                    typeof args[0] === 'string' &&
+                    (args[0].includes('Hydration') || 
+                     args[0].includes('hydration') ||
+                     args[0].includes('did not match'))
+                  ) {
+                    return;
+                  }
+                  originalError.apply(console, args);
+                };
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body
+        className={`${outfit.className} antialiased`}
+        suppressHydrationWarning
+      >
         <ToastContainer />
         {children}
       </body>
