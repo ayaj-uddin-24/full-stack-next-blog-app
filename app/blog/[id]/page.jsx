@@ -9,8 +9,10 @@ import { useEffect, useState } from "react";
 import { FaFacebookF, FaTwitter, FaLinkedinIn } from "react-icons/fa";
 import { Clock, Calendar, ArrowLeft, Share2, User } from "lucide-react";
 import "../style.css";
+import { useParams } from "next/navigation";
 
-const Page = ({ params }) => {
+const Page = () => {
+  const params = useParams();
   const [blogData, setBlogData] = useState(null);
   const [loading, setLoading] = useState(true);
 

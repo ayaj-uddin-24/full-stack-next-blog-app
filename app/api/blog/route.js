@@ -1,16 +1,55 @@
 import connectDB from "@/lib/config/db";
 import { NextResponse } from "next/server";
-import { writeFile } from "fs/promises";
 import blogModel from "@/lib/models/blogModel.js";
-import fs from "fs";
-import path from "path";
 import dotenv from "dotenv";
+import { v2 as cloudinary } from "cloudinary";
 
 dotenv.config();
+
+// Cloudinary Configuration
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 // Database connection
 async function loadDB() {
   await connectDB();
+}
+
+// Helper function to upload image to Cloudinary
+async function uploadToCloudinary(file) {
+  const arrayBuffer = await file.arrayBuffer();
+  const buffer = Buffer.from(arrayBuffer);
+
+  return new Promise((resolve, reject) => {
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        folder: "blog-images",
+        resource_type: "auto",
+      },
+      (error, result) => {
+        if (error) reject(error);
+        else resolve(result);
+      }
+    );
+
+    uploadStream.end(buffer);
+  });
+}
+
+// Helper function to delete image from Cloudinary
+async function deleteFromCloudinary(imageUrl) {
+  try {
+    const urlParts = imageUrl.split("/");
+    const fileWithExt = urlParts[urlParts.length - 1];
+    const publicId = `blog-images/${fileWithExt.split(".")[0]}`;
+
+    await cloudinary.uploader.destroy(publicId);
+  } catch (error) {
+    console.error("Error deleting from Cloudinary:", error);
+  }
 }
 
 // GET Method
@@ -41,24 +80,15 @@ export async function POST(request) {
       );
     }
 
-    const timeStamp = Date.now();
-    const imageByteData = await image.arrayBuffer();
-    const buffer = Buffer.from(imageByteData);
-    const imagePath = path.join(
-      process.cwd(),
-      "public",
-      `${timeStamp}_${image.name}`
-    );
-
-    await writeFile(imagePath, buffer);
-    const imgUrl = `/${timeStamp}_${image.name}`;
+    // Upload image to Cloudinary
+    const uploadResult = await uploadToCloudinary(image);
 
     const blogData = {
       title: formData.get("title"),
       description: formData.get("description"),
       category: formData.get("category"),
       author: formData.get("author"),
-      image: imgUrl,
+      image: uploadResult.secure_url,
       authorImage: formData.get("authorImage"),
     };
 
@@ -90,14 +120,9 @@ export async function DELETE(request) {
       );
     }
 
-    const imagePath = path.join(process.cwd(), "public", blog.image);
-
-    try {
-      if (fs.existsSync(imagePath)) {
-        fs.unlinkSync(imagePath);
-      }
-    } catch (error) {
-      console.error("Error deleting the image:", error);
+    // Delete image from Cloudinary
+    if (blog.image) {
+      await deleteFromCloudinary(blog.image);
     }
 
     await blogModel.findByIdAndDelete(id);
