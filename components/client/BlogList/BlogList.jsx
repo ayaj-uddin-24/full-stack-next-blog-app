@@ -93,7 +93,7 @@ const BlogList = () => {
               onClick={() => setMenu(category.name)}
               className={`group relative px-6 py-3 rounded-full transition-all duration-300 font-semibold text-sm flex items-center gap-2 ${
                 isActive
-                  ? "bg-black text-white shadow-lg scale-105"
+                  ? "bg-black text-white scale-105"
                   : "bg-white text-gray-700 hover:bg-gray-100 border-2 border-gray-300 hover:border-gray-400"
               }`}
             >
@@ -189,10 +189,7 @@ const BlogList = () => {
 
       {/* No Results State */}
       {!loading && !error && filteredData.length === 0 && (
-        <div className="text-center py-16 border-2 border-gray-300 rounded-2xl bg-gray-50">
-          <div className="w-24 h-24 bg-black rounded-full flex items-center justify-center mx-auto mb-6">
-            <Search className="w-12 h-12 text-white" />
-          </div>
+        <div className="text-center py-16 border-2 border-gray-300 rounded-xl bg-gray-50">
           <h3 className="text-2xl font-bold text-black mb-2">
             No articles found
           </h3>
@@ -201,17 +198,6 @@ const BlogList = () => {
               ? `We couldn't find any articles matching "${searchQuery}". Try a different search term.`
               : `No articles available in the ${menu} category yet. Check back soon!`}
           </p>
-          {searchQuery && (
-            <button
-              onClick={() => {
-                setSearchQuery("");
-                setMenu("All");
-              }}
-              className="px-6 py-3 bg-black text-white rounded-full font-semibold hover:shadow-lg transition-all hover:scale-105"
-            >
-              Clear Filters
-            </button>
-          )}
         </div>
       )}
     </div>

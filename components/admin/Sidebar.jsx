@@ -1,10 +1,9 @@
 "use client";
 
-import { assets } from "@/assets/assets";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Plus, FileText, Menu, X } from "lucide-react";
+import { Plus, FileText, Menu, X, Sparkles } from "lucide-react";
 import { useState } from "react";
 
 const Sidebar = () => {
@@ -62,26 +61,14 @@ const Sidebar = () => {
           w-64 lg:w-72 flex flex-col
         `}
       >
-        {/* Logo Section */}
-        <div className="border-b-2 border-gray-200 p-6">
-          <Link
-            href="/admin"
-            className="block group"
-            onClick={() => setIsMobileOpen(false)}
-          >
-            <Image
-              src={assets.logo}
-              alt="Admin Logo"
-              className="w-full max-w-[180px] mx-auto group-hover:opacity-80 transition-opacity"
-            />
-          </Link>
-        </div>
-
         {/* Admin Badge */}
         <div className="px-6 py-4">
-          <div className="bg-black text-white px-4 py-2 rounded-full text-center font-bold text-sm">
+          <Link
+            href={"/admin"}
+            className="bg-black text-white px-4 py-2 rounded-full text-center font-bold text-sm"
+          >
             Admin Panel
-          </div>
+          </Link>
         </div>
 
         {/* Navigation Links */}

@@ -1,7 +1,5 @@
 "use client";
 
-import { assets } from "@/assets/assets";
-import Footer from "@/components/client/Footer";
 import axios from "axios";
 import Image from "next/image";
 import Link from "next/link";
@@ -86,23 +84,6 @@ const Page = () => {
   return (
     <>
       <div className="bg-white min-h-screen flex flex-col">
-        {/* Navbar Section */}
-        <nav className="bg-white border-b-2 border-gray-200 py-5 px-6 sm:px-16 md:px-24 flex items-center justify-between sticky top-0 z-50 shadow-sm">
-          <Link href="/" className="flex items-center gap-2 group">
-            <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-            <Image
-              src={assets.logo}
-              width={170}
-              height={50}
-              alt="Navbar logo"
-              className="hover:opacity-80 transition-opacity"
-            />
-          </Link>
-          <button className="border-2 border-black px-6 py-2 rounded-full hover:bg-black hover:text-white transition-all duration-300 font-semibold">
-            Get Started
-          </button>
-        </nav>
-
         {/* Blog Content Section */}
         <article className="container mx-auto p-6 md:p-16 flex-grow">
           <div className="max-w-4xl mx-auto">
@@ -148,7 +129,7 @@ const Page = () => {
             </div>
 
             {/* Featured Image */}
-            <div className="relative mb-12 rounded-2xl overflow-hidden border-2 border-gray-200 shadow-2xl group">
+            <div className="relative mb-12 rounded-2xl overflow-hidden border-2 border-gray-200 shadow-md group">
               <Image
                 src={blogData.image}
                 width={1200}
@@ -237,9 +218,6 @@ const Page = () => {
             </div>
           </div>
         </article>
-
-        {/* Footer Section */}
-        <Footer />
       </div>
     </>
   );

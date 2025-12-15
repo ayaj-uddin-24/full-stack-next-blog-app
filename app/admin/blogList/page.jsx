@@ -13,6 +13,7 @@ import {
   Loader2,
   AlertCircle,
 } from "lucide-react";
+import "./style.css";
 
 const Page = () => {
   const [data, setData] = useState([]);
@@ -79,13 +80,13 @@ const Page = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-6 sm:p-8 mb-6">
+        <div className="bg-white rounded-md shadow-sm border-2 border-gray-200 p-6 sm:p-8 mb-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-black rounded-xl flex items-center justify-center">
+              <div className="w-12 h-12 bg-black rounded-md flex items-center justify-center">
                 <FileText className="w-6 h-6 text-white" />
               </div>
               <div>
@@ -103,7 +104,7 @@ const Page = () => {
         </div>
 
         {/* Search Bar */}
-        <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-4 sm:p-6 mb-6">
+        <div className="bg-white rounded-md shadow-sm border-2 border-gray-200 p-4 sm:p-6 mb-6">
           <div className="relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
             <input
@@ -111,7 +112,7 @@ const Page = () => {
               placeholder="Search by title, author, or category..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-xl focus:border-black focus:outline-none transition-colors"
+              className="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-md focus:border-black focus:outline-none transition-colors"
             />
             {searchQuery && (
               <button
@@ -126,7 +127,7 @@ const Page = () => {
 
         {/* Loading State */}
         {loading ? (
-          <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-12">
+          <div className="bg-white rounded-md shadow-sm border-2 border-gray-200 p-12">
             <div className="flex flex-col items-center justify-center">
               <Loader2 className="w-12 h-12 text-black animate-spin mb-4" />
               <p className="text-xl font-semibold text-black">
@@ -137,7 +138,7 @@ const Page = () => {
         ) : (
           <>
             {/* Desktop Table View */}
-            <div className="hidden lg:block bg-white rounded-2xl shadow-lg border-2 border-gray-200 overflow-hidden">
+            <div className="hidden lg:block bg-white rounded-md shadow-sm border-2 border-gray-200 overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead className="bg-gray-100 border-b-2 border-gray-200">
@@ -260,7 +261,7 @@ const Page = () => {
                 filteredData.map((item, index) => (
                   <div
                     key={index}
-                    className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 overflow-hidden"
+                    className="bg-white rounded-md shadow-sm border-2 border-gray-200 overflow-hidden"
                   >
                     <div className="flex gap-4 p-4">
                       <div className="w-24 h-24 rounded-lg overflow-hidden border-2 border-gray-200 flex-shrink-0">
@@ -300,7 +301,7 @@ const Page = () => {
                     <div className="border-t-2 border-gray-200 p-4">
                       <button
                         onClick={() => handleDelete(item._id)}
-                        className={`w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold transition-all ${
+                        className={`w-full flex items-center justify-center gap-2 px-4 py-3 rounded-md font-semibold transition-all ${
                           deleting === item._id
                             ? "bg-gray-300 text-gray-500 cursor-not-allowed"
                             : "bg-black text-white hover:bg-gray-800"
@@ -323,7 +324,7 @@ const Page = () => {
                   </div>
                 ))
               ) : (
-                <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-12 text-center">
+                <div className="bg-white rounded-md shadow-sm border-2 border-gray-200 p-12 text-center">
                   <AlertCircle className="w-12 h-12 text-gray-400 mx-auto mb-4" />
                   <p className="text-xl font-semibold text-black mb-2">
                     No blogs found
@@ -341,7 +342,7 @@ const Page = () => {
 
         {/* Stats Footer */}
         {!loading && filteredData.length > 0 && (
-          <div className="mt-6 bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-6">
+          <div className="mt-6 bg-white rounded-md shadow-sm border-2 border-gray-200 p-6">
             <div className="flex items-center justify-between">
               <div className="text-sm text-gray-600">
                 Showing{" "}
@@ -363,15 +364,6 @@ const Page = () => {
           </div>
         )}
       </div>
-
-      <style jsx>{`
-        .line-clamp-2 {
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-        }
-      `}</style>
     </div>
   );
 };

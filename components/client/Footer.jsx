@@ -43,7 +43,6 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-bold mb-4 relative inline-block">
               Quick Links
-              <div className="absolute bottom-0 left-0 w-8 h-0.5 bg-white"></div>
             </h3>
             <nav>
               <ul className="space-y-3">
@@ -52,7 +51,7 @@ const Footer = () => {
                     href="/"
                     className="text-gray-400 hover:text-white hover:translate-x-1 inline-block transition-all duration-300"
                   >
-                    → Home
+                    Home
                   </a>
                 </li>
                 <li>
@@ -60,7 +59,7 @@ const Footer = () => {
                     href="/about"
                     className="text-gray-400 hover:text-white hover:translate-x-1 inline-block transition-all duration-300"
                   >
-                    → About Us
+                    About Us
                   </a>
                 </li>
                 <li>
@@ -68,7 +67,7 @@ const Footer = () => {
                     href="/blog"
                     className="text-gray-400 hover:text-white hover:translate-x-1 inline-block transition-all duration-300"
                   >
-                    → Blog
+                    Blog
                   </a>
                 </li>
                 <li>
@@ -76,7 +75,7 @@ const Footer = () => {
                     href="/contact"
                     className="text-gray-400 hover:text-white hover:translate-x-1 inline-block transition-all duration-300"
                   >
-                    → Contact
+                    Contact
                   </a>
                 </li>
               </ul>
@@ -87,7 +86,6 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-bold mb-4 relative inline-block">
               Categories
-              <div className="absolute bottom-0 left-0 w-8 h-0.5 bg-white"></div>
             </h3>
             <nav>
               <ul className="space-y-3">
@@ -96,7 +94,7 @@ const Footer = () => {
                     href="/category/technology"
                     className="text-gray-400 hover:text-white hover:translate-x-1 inline-block transition-all duration-300"
                   >
-                    → Technology
+                    Technology
                   </a>
                 </li>
                 <li>
@@ -104,7 +102,7 @@ const Footer = () => {
                     href="/category/startup"
                     className="text-gray-400 hover:text-white hover:translate-x-1 inline-block transition-all duration-300"
                   >
-                    → Startup
+                    Startup
                   </a>
                 </li>
                 <li>
@@ -112,7 +110,7 @@ const Footer = () => {
                     href="/category/lifestyle"
                     className="text-gray-400 hover:text-white hover:translate-x-1 inline-block transition-all duration-300"
                   >
-                    → Lifestyle
+                    Lifestyle
                   </a>
                 </li>
               </ul>
@@ -148,16 +146,7 @@ const Footer = () => {
                 <FaFacebookF className="w-4 h-4" />
               </a>
               <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Twitter"
-                className="w-10 h-10 rounded-full border-2 border-gray-700 flex items-center justify-center hover:border-white hover:bg-white hover:text-black transition-all duration-300 group"
-              >
-                <FaTwitter className="w-4 h-4" />
-              </a>
-              <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/ayaj-uddin-tanif-4587342a8"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -166,7 +155,7 @@ const Footer = () => {
                 <FaLinkedinIn className="w-4 h-4" />
               </a>
               <a
-                href="https://github.com"
+                href="https://github.com/ayaj-uddin-24"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"

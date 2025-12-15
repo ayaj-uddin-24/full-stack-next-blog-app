@@ -95,7 +95,6 @@ next-blog-app/
 │   ├── admin/
 │   ├── api/
 │   ├── blog/[id]
-├── assets/
 ├── components/
 │   ├── admin/
 │   ├── client/

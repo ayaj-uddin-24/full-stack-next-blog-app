@@ -35,7 +35,7 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/dev/types/**/*.ts"
-  ],
+, "components/client/Navbar.jsx"  ],
   "exclude": [
     "node_modules"
   ]

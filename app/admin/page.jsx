@@ -61,7 +61,7 @@ const Page = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <Loader2 className="w-12 h-12 text-black animate-spin mx-auto mb-4" />
           <p className="text-xl font-semibold text-black">
@@ -73,7 +73,7 @@ const Page = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
@@ -86,9 +86,9 @@ const Page = () => {
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {/* Total Blogs */}
-          <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-6 hover:scale-105 transition-transform">
+          <div className="bg-white rounded-md shadow-md border-2 border-gray-200 p-6 transition-transform">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-black rounded-xl flex items-center justify-center">
+              <div className="w-12 h-12 bg-black rounded-md flex items-center justify-center">
                 <FileText className="w-6 h-6 text-white" />
               </div>
               <TrendingUp className="w-6 h-6 text-green-600" />
@@ -100,9 +100,9 @@ const Page = () => {
           </div>
 
           {/* Technology */}
-          <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-6 hover:scale-105 transition-transform">
+          <div className="bg-white rounded-md shadow-md border-2 border-gray-200 p-6 transition-transform">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center">
+              <div className="w-12 h-12 bg-gray-800 rounded-md flex items-center justify-center">
                 <span className="text-white font-bold text-sm">Tech</span>
               </div>
             </div>
@@ -115,9 +115,9 @@ const Page = () => {
           </div>
 
           {/* Startup */}
-          <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-6 hover:scale-105 transition-transform">
+          <div className="bg-white rounded-md shadow-md border-2 border-gray-200 p-6 transition-transform">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-gray-600 rounded-xl flex items-center justify-center">
+              <div className="w-12 h-12 bg-gray-600 rounded-md flex items-center justify-center">
                 <span className="text-white font-bold text-sm">Start</span>
               </div>
             </div>
@@ -128,9 +128,9 @@ const Page = () => {
           </div>
 
           {/* Lifestyle */}
-          <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-6 hover:scale-105 transition-transform">
+          <div className="bg-white rounded-md shadow-md border-2 border-gray-200 p-6 transition-transform">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-gray-400 rounded-xl flex items-center justify-center">
+              <div className="w-12 h-12 bg-gray-400 rounded-md flex items-center justify-center">
                 <span className="text-white font-bold text-sm">Life</span>
               </div>
             </div>
@@ -143,45 +143,8 @@ const Page = () => {
           </div>
         </div>
 
-        {/* Quick Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-          {/* Add New Blog */}
-          <Link
-            href="/admin/addBlog"
-            className="group bg-black text-white rounded-2xl shadow-lg p-8 hover:scale-105 transition-all"
-          >
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center">
-                <Plus className="w-8 h-8" />
-              </div>
-              <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
-            </div>
-            <h3 className="text-2xl font-bold mb-2">Create New Post</h3>
-            <p className="text-gray-300">
-              Write and publish a new blog article
-            </p>
-          </Link>
-
-          {/* View All Blogs */}
-          <Link
-            href="/admin/blogList"
-            className="group bg-white border-2 border-black rounded-2xl shadow-lg p-8 hover:scale-105 transition-all"
-          >
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-16 h-16 bg-black rounded-xl flex items-center justify-center">
-                <FileText className="w-8 h-8 text-white" />
-              </div>
-              <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
-            </div>
-            <h3 className="text-2xl font-bold mb-2 text-black">Manage Posts</h3>
-            <p className="text-gray-600">
-              View, edit, and delete your blog posts
-            </p>
-          </Link>
-        </div>
-
         {/* Recent Blogs */}
-        <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-6 sm:p-8">
+        <div className="bg-white rounded-md shadow-md border-2 border-gray-200 p-6 sm:p-8">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold text-black">Recent Posts</h2>
             <Link
@@ -198,7 +161,7 @@ const Page = () => {
               {stats.recentBlogs.map((blog, index) => (
                 <div
                   key={index}
-                  className="flex items-start gap-4 p-4 rounded-xl border-2 border-gray-200 hover:border-black transition-colors"
+                  className="flex items-start gap-4 p-4 rounded-md border-2 border-gray-200 hover:border-black transition-colors"
                 >
                   {/* Blog Image */}
                   <div className="w-20 h-20 rounded-lg overflow-hidden border-2 border-gray-200 flex-shrink-0">
@@ -256,7 +219,7 @@ const Page = () => {
               <p className="text-gray-600 mb-4">No blog posts yet</p>
               <Link
                 href="/admin/addBlog"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-black text-white rounded-full font-semibold hover:scale-105 transition-transform"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-black text-white rounded-full font-semibold transition-transform"
               >
                 <Plus className="w-5 h-5" />
                 Create Your First Post

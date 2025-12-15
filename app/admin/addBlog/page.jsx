@@ -1,6 +1,5 @@
 "use client";
 
-import { assets } from "@/assets/assets";
 import axios from "axios";
 import Image from "next/image";
 import { useState, useEffect } from "react";
@@ -14,10 +13,12 @@ import {
   Loader2,
   CheckCircle,
 } from "lucide-react";
+import UploadArea from "../../../public/upload_area.png";
+import ProfileIcon from "../../../public/profile_icon.png";
 
 const Page = () => {
   const [image, setImage] = useState(null);
-  const [imagePreview, setImagePreview] = useState(assets.upload_area);
+  const [imagePreview, setImagePreview] = useState(UploadArea);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState({
     title: "",
@@ -25,7 +26,7 @@ const Page = () => {
     category: "Lifestyle",
     author: "",
     image: null,
-    authorImage: assets.profile_icon,
+    authorImage: ProfileIcon,
   });
 
   // Handle input changes
@@ -80,10 +81,10 @@ const Page = () => {
           category: "Lifestyle",
           author: "",
           image: null,
-          authorImage: assets.profile_icon,
+          authorImage: ProfileIcon,
         });
         setImage(null);
-        setImagePreview(assets.upload_area);
+        setImagePreview(UploadArea);
       } else {
         toast.error(res.data.message);
       }
@@ -95,10 +96,10 @@ const Page = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
+    <div className="min-h-screen py-8 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-8 mb-6">
+        <div className="bg-white rounded-md shadow-sm border-2 border-gray-200 p-8 mb-6">
           <div className="flex items-center gap-4 mb-2">
             <div className="w-12 h-12 bg-black rounded-xl flex items-center justify-center">
               <FileText className="w-6 h-6 text-white" />
@@ -117,7 +118,7 @@ const Page = () => {
         {/* Form */}
         <form
           onSubmit={submitHandler}
-          className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-8"
+          className="bg-white rounded-md shadow-sm border-2 border-gray-200 p-8"
         >
           {/* Blog Image Upload */}
           <div className="mb-8">
@@ -277,7 +278,7 @@ const Page = () => {
               className={`group relative px-8 py-4 bg-black text-white font-bold rounded-xl transition-all duration-300 flex items-center gap-2 ${
                 loading
                   ? "opacity-50 cursor-not-allowed"
-                  : "hover:scale-105 hover:shadow-2xl"
+                  : "hover:scale-105 hover:shadow-sm"
               }`}
               disabled={loading}
             >

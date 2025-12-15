@@ -12,7 +12,6 @@ const BlogItem = ({
   author = "Admin",
   readTime = "5 min read",
 }) => {
-  // Strip HTML tags for preview
   const getPlainText = (html) => {
     if (typeof window === "undefined") return html;
     const temp = document.createElement("div");
@@ -22,7 +21,7 @@ const BlogItem = ({
 
   return (
     <Link href={`/blog/${id}`} className="group block h-full">
-      <article className="h-full bg-white rounded-xl overflow-hidden border-2 border-gray-300 hover:border-black transition-all duration-300 hover:shadow-2xl flex flex-col">
+      <article className="h-full bg-white rounded-xl overflow-hidden border-2 border-gray-300 transition-all duration-300 flex flex-col">
         {/* Image Container with Overlay */}
         <div className="relative overflow-hidden aspect-[16/10] bg-gray-100">
           <Image
@@ -35,7 +34,7 @@ const BlogItem = ({
           />
 
           {/* Dark Overlay on Hover */}
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
           {/* Category Badge */}
           <div className="absolute top-4 left-4">
@@ -46,7 +45,7 @@ const BlogItem = ({
 
           {/* Floating Arrow on Hover */}
           <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-            <div className="bg-white rounded-full p-3 shadow-xl">
+            <div className="bg-white rounded-full p-3 shadow-md">
               <ArrowRight className="w-5 h-5 text-black" />
             </div>
           </div>
@@ -68,7 +67,7 @@ const BlogItem = ({
           </div>
 
           {/* Title */}
-          <h3 className="text-lg font-bold text-black mb-2 line-clamp-2 group-hover:underline transition-all duration-300 leading-tight">
+          <h3 className="text-lg font-bold text-black mb-2 line-clamp-2 leading-tight">
             {title}
           </h3>
 
@@ -83,9 +82,6 @@ const BlogItem = ({
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
           </div>
         </div>
-
-        {/* Bottom Accent Line */}
-        <div className="h-1 bg-black transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
       </article>
     </Link>
   );

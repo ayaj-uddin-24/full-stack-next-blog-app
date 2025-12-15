@@ -3,6 +3,8 @@ import "./globals.css";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Navbar from "@/components/client/Navbar";
+import Footer from "@/components/client/Footer";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -44,7 +46,9 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
       >
         <ToastContainer />
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );
